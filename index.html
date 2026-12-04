@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khabar - Automated Arabic News Podcast</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">Khabar <span class="ar-brand">خبر</span></div>
+    <nav class="nav-links">
+      <a href="#episode">Episode</a>
+      <a href="#desk">News desk</a>
+      <span class="live-badge" id="episode-badge">LIVE</span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Audio Player -->
+    <section id="episode" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">AUTOMATED DAILY BRIEFING</p>
+        <h1>Khabar <span class="ar-title">خبر</span></h1>
+        <p class="subtitle">
+          A 2-minute Arabic news podcast that makes itself. Every morning n8n reads the news sites,
+          merges the same story from different sources, and Gemini picks the 5 biggest, writes the script,
+          and reads it aloud.
+        </p>
+      </div>
+
+      <div class="player-card">
+        <div class="player-meta">
+          <span id="episode-title">Latest Episode</span>
+          <span id="episode-date">--</span>
+        </div>
+        <audio id="audio-player" controls preload="metadata">
+          <source id="audio-source" src="" type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+        <div class="player-tags">
+          <span>GEMINI VOICE</span>
+          <span id="episode-id">EPISODE --</span>
+          <span>TELEGRAM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transcript -->
+    <section class="transcript-section">
+      <h2>01. TODAY'S REAL EPISODE</h2>
+      <p class="section-note">Written by Gemini from today's news and read aloud by its voice.</p>
+      <div class="transcript-box" dir="rtl" lang="ar" id="transcript-text">
+        Loading transcript...
+      </div>
+    </section>
+
+    <!-- News Desk Stats & Top 5 -->
+    <section id="desk" class="desk-section">
+      <h2>News Desk</h2>
+      <p class="section-note">
+        Code merges the same story from different sites and ranks every story by how many sites covered it.
+        Gemini then picks the 5 that matter most.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card yellow">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">stories in the last 24h</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-num" id="stat-merged">0</div>
+          <div class="stat-label">after merging (sent to Gemini)</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-num" id="stat-picked">5</div>
+          <div class="stat-label">picked for the episode</div>
+        </div>
+      </div>
+
+      <div class="stories-grid" id="stories-grid" dir="rtl" lang="ar">
+        <!-- Story cards injected by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
